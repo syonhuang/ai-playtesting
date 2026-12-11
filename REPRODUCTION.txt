@@ -1,0 +1,29 @@
+REPRODUCTION — PLAYTESTING AI AGENT COMPARISON
+
+1. Games
+Clone https://github.com/syonhuang/ai-playtesting.git and retain the eight existing game directories at the repository root. A = original, B = modified. Sources: mashukui/web-games, gamelabz/html5-game-match-3, Hanazar-Games/2048-Original (commit d5623620faa81a7f11dc92fa1dca235a64e96063), 607011/Retroban. Other upstream commit hashes were not recorded. Use the archived variants rather than rebuilding from current upstream versions.
+B changes: selected-tube outline, 20 to 30 moves, clearer instructions with merge example, and increased tileset contrast, respectively.
+The agent uses the GitHub Pages URLs under https://syonhuang.github.io/ai-playtesting. If hosting elsewhere, change BASE_URL in the script. Water Sort uses /water-sort/index.html inside its variant directory; the other games use /index.html.
+
+2. AI setup (Windows PowerShell, from repository root)
+cd agent
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install openai playwright pandas python-dotenv pillow
+python -m playwright install chromium
+Create a local .env file containing:
+OPENAI_API_KEY=YOUR_KEY
+OPENAI_MODEL=gpt-5.4-mini
+Never commit .env or .venv. Exact dependency versions were not recorded.
+
+3. AI trials
+Optional pilot: python playtester_v3.py --game gem_match --version A --seconds 120 --max-actions 30 --pilot
+Formal: python playtester_v3.py --seconds 120 --max-actions 30 --repeats 5 --budget 6.0
+The formal command schedules 40 trials, shuffled with seed 42, with a fresh browser context per trial and a 1280x800 viewport. The agent uses screenshot-based actions and structured ratings. The time limit includes inference and may be exceeded by in-flight requests. Budget is estimated, not a hard cap. Model outputs and game randomness are not fully deterministic. The original formal run cost approximately $4.44. Archive existing outputs before rerunning because CSV records are appended.
+Outputs: agent/results_v3/experiment_results.csv, trial folders containing screenshots, actions.jsonl and result.json. Pilot scores are separate.
+
+4. Human trials
+For a new replication recruit six other players who have not played either version. Randomly select three A-first participants independently for each game; the other three play B first. Record actual order and obtain engagement, functionality (including pros/cons), and willingness ratings from 1 to 10 after each version. Use anonymous IDs P01–P06. Keep full names outside the public repository. The supplied historical order is participant-reported, balanced, and not independently verified as randomized. Prior exposure and reuse of ratings across the reported rerun are limitations of the historical study.
+
+5. Analysis
+Use data/ai_results.csv (40 formal rows), data/human_results.csv (48 rows), and data/playing_order.csv. Exclude pilots. For each game/version/evaluator group, average each metric and sum the three means for the total out of 30. Compute B minus A for each metric and total. Compare signs, treating zero as neutral. Human comparisons are paired by participant; AI trials are separate sessions. One Water Sort B AI trial (308ec6d180) included Breakout; retain for the main historical analysis and repeat excluding it as a sensitivity check. Do not treat operational success as proof of competent gameplay. See Playtesting_AI_Agent_Comparison.pdf for results and limitations.

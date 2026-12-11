@@ -1,0 +1,35 @@
+AI CODE PROMPTS — PLAYTESTING AI AGENT COMPARISON
+
+This is a concise record of code-related requests, not a complete chat transcript. Quoted prompts are recoverable user wording. Entries marked reconstructed summarize requests or debugging exchanges whose exact wording was not recovered. Routine logs are omitted.
+
+1. Initial implementation (reconstructed)
+Set up the four HTML5 games from their GitHub repositories, preserve original versions, create modified versions, and prepare independent AI A/B playtests. Provide Windows PowerShell commands for setup and hosting.
+User question (verbatim): “i do not have api access - do i need it?”
+
+2. Game modification agent (verbatim)
+You are an independent game development agent participating in an experimental study on AI playtesting.
+
+Modify the four HTML5 games contained in the attached ZIP file according to the following specifications:
+1. Water Sort: Add a visually distinct outline around the currently selected tube.
+2. Gem Match: Increase the move allowance from 20 to 30. Verify that the original move allowance is 20 before implementing this change. If it is not, report the discrepancy.
+3. 2048: Improve the clarity of the gameplay instructions and include a concise example of how tiles merge.
+4. Retroban: Improve the visual contrast between the player, boxes, walls, floor, and target locations.
+
+Implement only the specified modifications. Preserve all unrelated gameplay mechanics, functionality, and interface elements.
+Do not introduce additional features or dependencies.
+Return a downloadable ZIP archive containing all four modified game directories, preserving their original directory structure. Also provide a summary of the changes made.
+
+3. Browser-based evaluator (reconstructed)
+After ordinary chat sessions could not actively play the hosted games, implement a Python agent using the OpenAI API and Playwright. Capture screenshots, request one action at a time, execute inputs, and collect three 1–10 ratings with justifications. Save raw scores and action records. Do not inspect game source or invent gameplay.
+
+4. Agent debugging (reconstructed)
+Use pilot observations to improve coordinate selection, completion of multi-step interactions and action history. Restore the missing rating prompt. Investigate JSON parsing failures and ineffective game inputs using the uploaded agent_debug.zip.
+
+5. Final V3 revision (reconstructed)
+Produce a complete replacement agent with structured-response validation and retries, previous/current screenshot comparison, stagnation feedback, coordinate validation, estimated budget checks and separate pilot/formal outputs. Permit ratings after genuine interaction even if the agent does not win. Keep the evaluator unaware of the modification specifications.
+
+6. Formal run configuration (verbatim user clarification)
+“nevermind it specifies at least 5 trials per version”
+Final configuration: five trials per version, four games, two versions, 120-second target and 30-action cap.
+
+Exact executable evaluator prompts are preserved in agent/playtester_v3.py (ACTION_PROMPT and RATING_PROMPT). The reconstructed entries above are not presented as verbatim historical prompts.

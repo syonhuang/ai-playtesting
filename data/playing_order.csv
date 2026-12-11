@@ -1,0 +1,7 @@
+participant_id,water_sort,gem_match,2048,retroban
+P01,BA,AB,AB,BA
+P02,BA,AB,BA,AB
+P03,AB,BA,BA,AB
+P04,AB,BA,AB,BA
+P05,AB,AB,BA,BA
+P06,BA,BA,AB,AB
