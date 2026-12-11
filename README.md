@@ -58,17 +58,10 @@ OPENAI_API_KEY=YOUR_KEY
 OPENAI_MODEL=gpt-5.4-mini
 ```
 
-Never commit the API key, `.env`, or virtual environment.
-
 The original agent uses [GitHub Pages](https://syonhuang.github.io/ai-playtesting/). To host locally, run `python -m http.server 8000` from the repository root in a separate terminal and set `BASE_URL` in `agent/playtester_v3.py` to `http://localhost:8000`. Water Sort uses `/water-sort/index.html` inside each variant directory. The other games use `/index.html`.
 
 ## AI experiment
 
-From the activated environment in `agent/`, optionally run a pilot:
-
-```powershell
-python playtester_v3.py --game gem_match --version A --seconds 120 --max-actions 30 --pilot
-```
 
 Run the formal experiment:
 
@@ -76,7 +69,7 @@ Run the formal experiment:
 python playtester_v3.py --seconds 120 --max-actions 30 --repeats 5 --budget 6.0
 ```
 
-This schedules 40 trials (four games × two versions × five trials), shuffled using seed 42. Each trial starts with a fresh browser context and gameplay history. The agent receives screenshots at 1280 × 800 resolution, selects one click, drag, keypress, or wait action at a time, and observes the resulting screen. Trials stop at the time or action limit. The time limit includes inference and may be exceeded by an in-flight request. The budget is an estimate, not a hard spending cap. The historical run cost approximately $4.44. Model outputs and gameplay are not fully deterministic.
+This schedules 40 trials (four games × two versions × five trials), shuffled using seed 42. Each trial starts with a fresh browser context and gameplay history. The agent receives screenshots at 1280 × 800 resolution, selects one click, drag, keypress, or wait action at a time, and observes the resulting screen. Trials stop at the time or action limit. The time limit includes inference and may be exceeded by an in-flight request. The budget is an estimate, not a hard spending cap. Our historical run cost approximately $4.44. 
 
 Outputs are written to `agent/results_v3/`, including `experiment_results.csv` and trial-specific screenshots, action logs, and result JSON files. Archive existing outputs before rerunning because results are appended. Pilot results are separate from formal results.
 
@@ -93,8 +86,6 @@ Game modification and agent development prompts are documented in [AI_CODE_PROMP
 
 ## Human experiment
 
-For replication, recruit six other participants who have not previously played either version. Assign anonymous IDs P01–P06. For each game independently, randomly select three participants to play A first and the remaining three to play B first. Each participant plays all eight versions and provides the same three 1–10 ratings after each version. Record the actual playing order and all individual ratings. Keep full participant names outside the public repository.
-
 The historical dataset contains 48 human evaluations (144 ratings). The reported order is balanced, with three A-first and three B-first participants per game. Random assignment was not independently verified, and prior exposure and reuse of ratings in the reported rerun are limitations of the historical experiment.
 
 ## Recorded results
@@ -107,7 +98,7 @@ The historical dataset contains 48 human evaluations (144 ratings). The reported
 
 Rating columns are `engagement`, `functionality`, and `willingness_to_continue`. Human `play_position` is 1 for the first version and 2 for the second version of a game. AI `trial_number` identifies Trial 1 through Trial 5 within each game-version combination, numbered in original CSV row order.
 
-One Water Sort B trial (`308ec6d180`) navigated to Breakout and is flagged `wrong_game_navigation`. It is retained in the historical primary analysis and excluded in a sensitivity analysis. Consequently, only four uncontaminated Water Sort B trials are available. A strict replication should collect an additional valid independent trial for this condition.
+One Water Sort B trial (`308ec6d180`) navigated to Breakout and is flagged `wrong_game_navigation`. We kept it in the analysis and excluded in a sensitivity analysis. Consequently, only four uncontaminated Water Sort B trials are available. A strict replication should collect an additional valid independent trial for this condition.
 
 ## Reproducing the analysis
 
@@ -118,6 +109,6 @@ One Water Sort B trial (`308ec6d180`) navigated to Breakout and is flagged `wron
 5. Compare the signs of the human and AI differences, treating zero as neutral. Human comparisons are paired by participant, whereas AI evaluations are separate sessions.
 6. Repeat the Water Sort B comparison without the flagged trial as a sensitivity check.
 
-The historical total-score preferences agreed in one of four games. The small sample, participant eligibility and randomization concerns, and the compromised AI trial limit generalization.
+The historical total-score preferences agreed in one of four games, or 25 percent. The small sample, participant eligibility and randomization concerns, and the compromised AI trial limit generalization, as we discuss in the report. 
 
-See the [final report](Playtesting_AI_Agent_Comparison.pdf) for the full results, tables, figure, and discussion, and [REPRODUCTION.txt](REPRODUCTION.txt) for supplementary reproduction notes.
+Our final report: [final report](Playtesting_AI_Agent_Comparison.pdf) 
